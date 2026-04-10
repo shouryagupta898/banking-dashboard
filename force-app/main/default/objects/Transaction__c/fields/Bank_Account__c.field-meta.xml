@@ -1,0 +1,7 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bank_Account__c</fullName>
+    <label>Bank Account</label>
+    <type>Lookup</type>
+    <referenceTo>Bank_Account__c</referenceTo>
+    <relationshipName>Transactions</relationshipName>
+</CustomField>

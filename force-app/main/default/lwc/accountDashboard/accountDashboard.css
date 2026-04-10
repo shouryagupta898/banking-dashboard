@@ -1,0 +1,157 @@
+/* 🔷 Account Grid */
+.account-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    padding: 20px;
+}
+
+/* 🔷 Account Card (Premium Look) */
+.account-card {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.account-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* 🔷 Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.account-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.account-type {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* 🔷 Body */
+.card-body {
+    margin-top: 12px;
+}
+
+.balance-label {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.balance-value {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* 🔷 Form Section */
+.form-container {
+    padding: 22px;
+    border-top: 1px solid #e0e0e0;
+    background: #fafafa;
+    border-radius: 0 0 12px 12px;
+}
+
+.form-container h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* 🔷 Inputs */
+lightning-combobox,
+lightning-input {
+    margin-bottom: 12px;
+}
+
+/* 🔷 Button */
+lightning-button {
+    margin-top: 10px;
+}
+
+/* 🔷 Transaction Section */
+.transaction-container {
+    padding: 20px;
+}
+
+/* 🔷 Table Styling (NEW) */
+.txn-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.txn-table th {
+    background: linear-gradient(135deg, #2a5298, #1e3c72);
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Rows */
+.txn-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+/* Zebra Striping */
+.txn-table tr:nth-child(even) {
+    background: #f9fbff;
+}
+
+/* Hover Effect */
+.txn-table tr:hover {
+    background: #eef3ff;
+    transition: 0.2s ease;
+}
+
+/* 🔷 Empty State */
+.empty-state {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    padding: 20px;
+}
+
+/* 🔷 Spinner Overlay */
+.spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.65);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 Credit / Debit Tags */
+.credit {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+.debit {
+    color: #e74c3c;
+    font-weight: 600;
+}

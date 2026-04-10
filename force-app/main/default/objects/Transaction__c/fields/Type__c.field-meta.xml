@@ -1,0 +1,15 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <value>
+                <fullName>Credit</fullName>
+            </value>
+            <value>
+                <fullName>Debit</fullName>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

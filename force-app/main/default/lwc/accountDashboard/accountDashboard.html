@@ -1,0 +1,131 @@
+<template>
+
+    <!-- 🔄 GLOBAL LOADING SPINNER -->
+    <template if:true={isLoading}>
+        <div class="spinner-container">
+            <lightning-spinner alternative-text="Processing..." size="large"></lightning-spinner>
+        </div>
+    </template>
+
+    <lightning-card title="🏦 Smart Banking Dashboard">
+
+        <!-- 🔷 Account Cards -->
+        <div class="account-container">
+            <template if:true={accounts}>
+                <template for:each={accounts} for:item="acc">
+                    
+                    <div key={acc.Id} class="account-card">
+                        <div class="card-header">
+                            <span class="account-name">{acc.Name}</span>
+                            <span class="account-type">{acc.Account_Type__c}</span>
+                        </div>
+
+                        <div class="card-body">
+                            <p class="balance-label">Current Balance</p>
+                            <p class="balance-value">₹ {acc.Balance__c}</p>
+                        </div>
+                    </div>
+
+                </template>
+            </template>
+
+            <!-- 🟡 Empty State -->
+            <template if:false={accounts}>
+                <p class="empty-state">No Accounts Found</p>
+            </template>
+        </div>
+
+        <!-- 🔷 Transaction Form -->
+        <div class="form-container">
+
+            <h3>➕ Add Transaction</h3>
+
+            <lightning-combobox
+                label="Select Account"
+                placeholder="Choose Account"
+                options={accountOptions}
+                value={selectedAccount}
+                onchange={handleAccountChange}>
+            </lightning-combobox>
+
+            <lightning-input
+                type="number"
+                label="Amount"
+                placeholder="Enter amount"
+                onchange={handleAmountChange}>
+            </lightning-input>
+
+            <lightning-combobox
+                label="Transaction Type"
+                placeholder="Select Type"
+                options={typeOptions}
+                value={type}
+                onchange={handleTypeChange}>
+            </lightning-combobox>
+
+            <lightning-button
+                label="Submit Transaction"
+                variant="brand"
+                onclick={handleCreateTransaction}
+                disabled={isLoading}>
+            </lightning-button>
+
+        </div>
+
+        <!-- 🔥 Transaction History -->
+        <div class="transaction-container">
+
+            <h3>📊 Recent Transactions</h3>
+
+            <template if:true={transactions}>
+                <table class="txn-table">
+                    <thead>
+                        <tr>
+                            <th>Account</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <template for:each={transactions} for:item="txn">
+                            <tr key={txn.Id}>
+
+                                <td>{txn.Bank_Account__r.Name}</td>
+
+                                <td>₹ {txn.Amount__c}</td>
+
+                                <td>
+                                    <!-- ✅ FIXED -->
+                                    <span class={txn.cssClass}>
+                                        {txn.Type__c}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <lightning-formatted-date-time 
+                                        value={txn.CreatedDate}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </td>
+
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+            <template if:false={transactions}>
+                <p class="empty-state">No Transactions Found</p>
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>
